@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PertMind | Perturbation-derived reinforcement learning for biology</title>
+  <meta name="description" content="PertMind shows how cellular perturbation data can teach language models to reason about biology through perturbation-derived reinforcement learning.">
+  <meta property="og:title" content="PertMind">
+  <meta property="og:description" content="Perturbation data can teach language models to reason about biology.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shapsider.github.io/PertMind/">
+  <meta
+    property="og:image"
+    content="https://shapsider.github.io/PertMind/assets/Figure1.png"
+  >
+  <meta name="theme-color" content="#09090b">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#hero">Skip to content</a>
+
+  <header id="top" class="site-header">
+    <div class="shell nav-shell">
+      <a class="wordmark" href="#hero" aria-label="PertMind home">PertMind</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="section-link" href="#concept" data-section="concept">Concept</a>
+        <a class="section-link" href="#capabilities" data-section="capabilities">Capabilities</a>
+        <a class="section-link" href="#how-it-works" data-section="how-it-works">How it works</a>
+        <a class="section-link" href="#evidence" data-section="evidence">Evidence</a>
+        <a class="section-link" href="#model" data-section="model">Model</a>
+        <a class="nav-cta" href="https://huggingface.co/tzcfly/PertMind">Hugging Face</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero-panel">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-noise" aria-hidden="true"></div>
+      <div class="shell hero-shell">
+        <p class="eyebrow">Perturbation-derived reinforcement learning</p>
+        <h1>Perturbation data can teach language models to reason about biology.</h1>
+        <p class="hero-copy">
+          PertMind turns measured gene responses into computable reward signals. Instead of
+          depending on manually curated reasoning traces, it uses perturbation observations to
+          shape structured biological reasoning at scale.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://huggingface.co/tzcfly/PertMind">Explore the model</a>
+          <a class="button button-secondary" href="https://github.com/shapsider/PertMind">View source</a>
+        </div>
+        <ul class="hero-facts" aria-label="Project facts">
+          <li>Gene, pathway, and format rewards grounded in perturbation observations.</li>
+          <li>Capability transfer beyond the explicit post-training task.</li>
+          <li>Molecular, cellular, and donor representations from generated profiles.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="concept" class="editorial-section">
+      <div class="shell">
+        <div class="section-intro">
+          <p class="section-label">Core discovery</p>
+          <h2>From perturbation atlas to a verifiable biological RL environment.</h2>
+        </div>
+        <div class="two-column">
+          <div class="lead-block">
+            <p class="big-statement">Measured terminal outcomes can supervise learning without pretending to reveal every hidden mechanism.</p>
+          </div>
+          <div class="body-stack">
+            <p>
+              PertMind operationalizes cellular perturbation observations as
+              <code>cell line, perturbation, target gene</code> queries with experimentally observed
+              responses. These endpoints provide scalable reward signals for learning structured
+              biological outputs.
+            </p>
+            <p>
+              The claim boundary is explicit: correct perturbation endpoints do not by themselves
+              prove that every generated intermediate explanation is causally faithful. The model's
+              reasoning remains a hypothesis-bearing scaffold for research, not a proof of complete
+              biological mechanism.
+            </p>
+          </div>
+        </div>
+        <div class="highlight-grid" aria-label="Project highlights">
+          <article class="border-card">
+            <p class="card-index">01</p>
+            <h3>Perturbation-derived RL</h3>
+            <p>Gene, pathway, and format rewards stay tied to perturbation observations rather than free-form preference signals.</p>
+          </article>
+          <article class="border-card">
+            <p class="card-index">02</p>
+            <h3>Emergent biological reasoning</h3>
+            <p>“Emergent” here means usable capability on a task that was absent from post-training, not a claim of omniscience.</p>
+          </article>
+          <article class="border-card">
+            <p class="card-index">03</p>
+            <h3>One model, multiple scales</h3>
+            <p>PertMind-generated profiles can support downstream molecular, cellular, and donor representations alongside reasoning tasks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="editorial-section figure-section">
+      <div class="shell shell-wide">
+        <div class="section-intro">
+          <p class="section-label">Capability overview</p>
+          <h2>Figure 1 maps the intended capability space.</h2>
+        </div>
+        <figure class="capability-figure">
+          <img
+            src="assets/Figure1.png"
+            alt="Figure 1 schematic showing PertMind reasoning-based and embedding-based capability scope across perturbation-response tasks and biological representations."
+          >
+          <figcaption>
+            Figure 1. Schematic scope of the capabilities enabled by PertMind. The figure describes
+            the intended application space, while the quantitatively evaluated subset currently
+            covers forward perturbation-response prediction, reverse perturbation-condition
+            inference in single- and double-perturbation settings, phenotypic-screen hit
+            prioritization, biological-process naming, and molecular, cellular, and donor
+            representation tasks.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="editorial-section">
+      <div class="shell">
+        <div class="section-intro">
+          <p class="section-label">How it works</p>
+          <h2>Three training stages, one restrained objective.</h2>
+        </div>
+        <div class="process-grid">
+          <article class="process-block">
+            <p class="process-number">01</p>
+            <h3>Structure the perturbation queries</h3>
+            <p>Organize cellular perturbation observations into cell-line, perturbation, and target-gene prompts with measurable response labels.</p>
+          </article>
+          <article class="process-block">
+            <p class="process-number">02</p>
+            <h3>Initialize with trusted trajectories</h3>
+            <p>Use supervised fine-tuning on trusted structured outputs so the model starts from a legible reasoning format.</p>
+          </article>
+          <article class="process-block">
+            <p class="process-number">03</p>
+            <h3>Optimize experimentally grounded rewards</h3>
+            <p>Run GRPO over gene outcomes, pathway directions, and output format consistency, all tied back to perturbation evidence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence" class="editorial-section editorial-section-muted">
+      <div class="shell">
+        <div class="section-intro">
+          <p class="section-label">Evidence and boundaries</p>
+          <h2>What is supported today, and what remains intentionally bounded.</h2>
+        </div>
+        <div class="evidence-layout">
+          <div class="border-card">
+            <h3>Evidence-supported transfer areas</h3>
+            <ul class="evidence-list">
+              <li>Forward perturbation-response prediction</li>
+              <li>Reverse perturbation-condition inference in single- and double-perturbation settings</li>
+              <li>Phenotypic-screen prioritization</li>
+              <li>Biological-process naming</li>
+              <li>Molecular, cellular, and donor representation tasks</li>
+            </ul>
+          </div>
+          <div class="boundary-copy">
+            <p>
+              “Emergent” is used operationally: a capability counts as emergent when it appears on
+              a task absent from post-training.
+            </p>
+            <p>
+              Generated reasoning should be read as a hypothesis-bearing explanation that helps
+              users inspect possible biological logic. It is not proof of a complete causal
+              mechanism, and Figure 1 should not be read as a benchmark summary for every depicted
+              use case.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="model" class="editorial-section">
+      <div class="shell">
+        <div class="section-intro">
+          <p class="section-label">Model access</p>
+          <h2>Public model, source, and quick-start path.</h2>
+        </div>
+        <div class="model-grid">
+          <article class="border-card access-card">
+            <h3>Public links</h3>
+            <ul class="link-list">
+              <li><a href="https://huggingface.co/tzcfly/PertMind">Hugging Face model release</a></li>
+              <li><a href="https://github.com/shapsider/PertMind">GitHub repository and usage docs</a></li>
+              <li><a href="https://shapsider.github.io/PertMind/">Project page</a></li>
+            </ul>
+            <p class="license-note">Released under the Apache-2.0 License for research-oriented public use.</p>
+          </article>
+          <article class="border-card">
+            <h3>Quick start</h3>
+            <pre><code>git clone https://github.com/shapsider/PertMind
+cd PertMind
+conda create -n pertmind python=3.11 -y
+conda activate pertmind
+git lfs install
+git clone https://huggingface.co/tzcfly/PertMind model-release</code></pre>
+            <pre><code>cd model-release
+pip install -r requirements.txt
+python inference_vllm.py \
+  --model . \
+  --prompt "In HCT116, predict how LMBR1 changes expression of SLC26A6."</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-shell">
+      <div>
+        <p class="footer-title">PertMind</p>
+        <p>Zhejiang University and Tencent</p>
+      </div>
+      <div class="footer-links" aria-label="Public links">
+        <a href="https://github.com/shapsider/PertMind">GitHub</a>
+        <a href="https://huggingface.co/tzcfly/PertMind">Hugging Face</a>
+        <a href="https://shapsider.github.io/PertMind/">Project Page</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

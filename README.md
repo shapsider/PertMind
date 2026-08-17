@@ -1,5 +1,6 @@
 # PertMind
 
+[![Project Page](https://img.shields.io/badge/Project%20Page-PertMind-111111)](https://shapsider.github.io/PertMind/)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-tzcfly%2FPertMind-fcd022?logo=huggingface&logoColor=000)](https://huggingface.co/tzcfly/PertMind)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
@@ -19,7 +20,7 @@ This GitHub repository is the project landing page. The model weights, tokenizer
 
 ## What is evidence-supported today
 
-The current release distinguishes between the full intended capability space illustrated in Figure 1 and the subset quantitatively evaluated in the manuscript. Evidence-supported evaluations cover forward perturbation-response prediction, reverse perturbation-condition inference, phenotypic-screen hit prioritization, biological-process naming, and molecular-, cellular-, and donor-level reference mapping.
+The current release distinguishes between the full intended capability space illustrated in Figure 1 and the subset quantitatively evaluated in the manuscript. Evidence-supported evaluations cover forward perturbation-response prediction, reverse perturbation-condition inference in single- and double-perturbation settings, phenotypic-screen hit prioritization, biological-process naming, and molecular, cellular, and donor representation tasks.
 
 Mechanism reasoning and proposal planning remain part of the intended application scope shown in Figure 1, but the figure should not be read as a benchmark summary or as evidence that every illustrated use case has already been quantitatively validated.
 
